@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Penilaian Mahasiswa</title>
+</head>
+<body>
+
+    <h2>Form Penilaian Mahasiswa</h2>
+
+    <!-- Bagian Input Data -->
+    <label>Nama Mahasiswa:</label><br>
+    <input type="text" id="inputNama" placeholder="Masukkan nama"><br><br>
+
+    <label>Nilai (0 - 100):</label><br>
+    <input type="number" id="inputNilai" placeholder="Masukkan nilai"><br><br>
+
+    <!-- Tombol untuk memproses -->
+    <button id="btnProses">Proses Nilai</button>
+
+    <!-- Tempat menampilkan hasil -->
+    <p id="hasilOutput"></p>
+
+    <script>
+        // 1. Mengambil elemen HTML agar bisa dibaca & diubah oleh JavaScript
+        const elemenNama = document.getElementById("inputNama");
+        const elemenNilai = document.getElementById("inputNilai");
+        const tombolProses = document.getElementById("btnProses");
+        const tempatHasil = document.getElementById("hasilOutput");
+
+        // 2. Function dengan parameter (nilai) dan mengembalikan hasil (return)
+        function tentukanStatus(nilai) {
+            if (nilai >= 60) {
+                return "Lulus";
+            } else {
+                return "Tidak Lulus";
+            }
+        }
+
+        // 3. Function utama untuk validasi dan menampilkan hasil
+        function prosesPenilaian() {
+            // Mengambil teks nama (trim menghapus spasi berlebih di awal/akhir)
+            const nama = elemenNama.value.trim();
+            const nilaiTeks = elemenNilai.value.trim();
+
+            // Validasi 1: Cek apakah nama kosong
+            if (nama === "") {
+                tempatHasil.textContent = "Pesan: Nama wajib diisi!";
+                tempatHasil.style.color = "red";
+                return; // Berhenti di sini, jangan lanjut ke bawah
+            }
+
+            // Validasi 2: Cek apakah nilai kosong
+            if (nilaiTeks === "") {
+                tempatHasil.textContent = "Pesan: Nilai wajib diisi!";
+                tempatHasil.style.color = "red";
+                return;
+            }
+
+            // Ubah teks nilai menjadi angka agar bisa dihitung
+            const nilaiAngka = Number(nilaiTeks);
+
+            // Validasi 3: Cek apakah nilai di luar rentang 0 - 100
+            if (nilaiAngka < 0 || nilaiAngka > 100) {
+                tempatHasil.textContent = "Pesan: Nilai harus berada pada rentang 0-100!";
+                tempatHasil.style.color = "red";
+                return;
+            }
+
+            // Memanggil function tentukanStatus() untuk dapat hasil Lulus / Tidak Lulus
+            const status = tentukanStatus(nilaiAngka);
+
+            // Menampilkan hasil akhir ke halaman web
+            tempatHasil.textContent = nama + " | " + nilaiAngka + " | " + status;
+            tempatHasil.style.color = "black";
+        }
+
+        // 4. Menghubungkan tombol dengan event klik
+        tombolProses.addEventListener("click", prosesPenilaian);
+    </script>
+
+</body>
+</html>
